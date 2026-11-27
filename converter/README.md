@@ -36,7 +36,7 @@ NOTE: The official nodes alone cannot read the INT8 weights. The loader nodes of
 
 ## Procedure
 
-1. Save the token as the secret `HF_TOKEN` in Colab or Kaggle. On Kaggle, turn on internet access.
+1. Save the token as the secret `HF_TOKEN` in Colab or Kaggle. On Kaggle, turn on internet access. On Kaggle, also attach the secret to the notebook: open Add-ons, then Secrets, and switch on `HF_TOKEN` for this notebook. A secret that is not attached cannot be read. The name is case-sensitive.
 2. Open the notebook.
 3. Set `TARGET_REPO` and `OUTPUT_LAYOUT` in the settings cell.
 4. Run the cells in order.
