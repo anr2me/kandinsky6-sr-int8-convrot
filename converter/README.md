@@ -1,6 +1,6 @@
 # Converter
 
-This folder has the notebook `kandinsky_vsr_int8_convrot.ipynb`. It converts the model files of Kandinsky 6.0 VSR 2.0 to INT8 ConvRot.
+This folder has the notebook `kandinsky_vsr_int8_convrot.ipynb`. It converts the model files of Kandinsky 6.0 VSR 2.0 to INT8 ConvRot, or it re-packs them in bf16.
 
 ## What the notebook does
 
@@ -18,6 +18,19 @@ The ComfyUI nodes are not part of the upload. Users install the nodes from <http
 - About 17.5 GB of download space. The output is about 9 GB.
 
 WARNING: Kaggle allows 20 GB in the working folder. Do not save other large files there.
+
+## Precision
+
+Set `PRECISION` in the settings cell.
+
+| Value | Result |
+|---|---|
+| `int8_convrot` (default) | The converter quantizes the large Linear and Conv weights to INT8 with ConvRot. |
+| `bf16` | The converter does not quantize. It keeps the original bf16 weights and only re-packs the files. |
+
+Use `bf16` with `OUTPUT_LAYOUT = "single_file"` to make single-file bf16 models. The config of each model is embedded in its file header. The file names of the `single_file` layout contain the precision, for example `Kandinsky6_VSR_2.0_KVAE_bf16.safetensors`. With `bf16` and the `bundle` layout, the output is a plain copy of the original model. Use the original repository in this case.
+
+NOTE: With `bf16`, the settings `GROUP_SIZE`, `GROUP_FALLBACKS`, `MAX_REL_ERR` and the patterns in `COMPONENTS` have no effect. The dry-run cell shows that no tensor is quantized. The converter writes no `convrot_int8_loader.py` for `bf16`.
 
 ## Output layouts
 
@@ -38,7 +51,7 @@ NOTE: The official nodes alone cannot read the INT8 weights. The loader nodes of
 
 1. Save the token as the secret `HF_TOKEN` in Colab or Kaggle. On Kaggle, turn on internet access. On Kaggle, also attach the secret to the notebook: open Add-ons, then Secrets, and switch on `HF_TOKEN` for this notebook. A secret that is not attached cannot be read. The name is case-sensitive.
 2. Open the notebook.
-3. Set `TARGET_REPO` and `OUTPUT_LAYOUT` in the settings cell.
+3. Set `TARGET_REPO`, `PRECISION` and `OUTPUT_LAYOUT` in the settings cell.
 4. Run the cells in order.
 5. Read the result of the dry-run cell. Make sure that the transformer shows quantized tensors.
 6. If the dry run shows no quantized tensors, change the `include` and `exclude` patterns. Run the dry-run cell again.
@@ -52,6 +65,7 @@ NOTE: The official nodes alone cannot read the INT8 weights. The loader nodes of
 | `GROUP_FALLBACKS` | Smaller groups for layers that 256 does not divide. The default is none. Those layers stay in bf16. |
 | `MAX_REL_ERR` | Error limit. A layer above the limit stays in bf16. |
 | `COMPONENTS` | The patterns that select the layers. Set `enabled=False` to keep a component without change. |
+| `PRECISION` | `int8_convrot` or `bf16`. See the section "Precision". |
 | `OUTPUT_LAYOUT` | `bundle` or `single_file`. See the section "Output layouts". |
 | `SINGLE_FILE_NAMES` | The file names of the `single_file` layout. The first folder of each name is the sub-folder of `ComfyUI/models/`. |
 

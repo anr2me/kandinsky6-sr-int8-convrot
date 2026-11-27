@@ -76,7 +76,7 @@ Each model is one file. The file holds the weights, and the config is in the fil
 | VAE | `ComfyUI/models/vae/` |
 | Latent upscaler | `ComfyUI/models/upscale_models/` |
 
-The file name is free. The loader lists a VAE file or a latent upscaler file only if the nodes find a config for it. See the section "Config files".
+The file name is free. The files can have INT8 ConvRot weights or bf16 weights. The loader lists a VAE file or a latent upscaler file only if the nodes find a config for it. See the section "Config files".
 
 ## Config files
 
@@ -197,7 +197,7 @@ The load builds the model first, then it copies the weights into the model. The 
 
 ## Converter
 
-The folder `converter/` has a notebook. It runs on free Colab and Kaggle. It converts the transformer, the VAE and the latent upscaler of Kandinsky 6.0 VSR to INT8 ConvRot. It uploads the result to your Hugging Face repository. The setting `OUTPUT_LAYOUT` selects a bundle folder or single files with the config embedded in the file header. See `converter/README.md`.
+The folder `converter/` has a notebook. It runs on free Colab and Kaggle. It converts the transformer, the VAE and the latent upscaler of Kandinsky 6.0 VSR to INT8 ConvRot, or it keeps them in bf16. It uploads the result to your Hugging Face repository. The setting `PRECISION` selects INT8 ConvRot or bf16. The setting `OUTPUT_LAYOUT` selects a bundle folder or single files with the config embedded in the file header. See `converter/README.md`.
 
 ## License
 
