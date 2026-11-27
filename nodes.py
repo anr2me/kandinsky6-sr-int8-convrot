@@ -152,7 +152,12 @@ def _kvae_architecture(config):
 
 
 def _lu_bank(config, path):
-    """The official latent-upscaler bank conf for one weights file (single file or bundle)."""
+    """The official latent-upscaler bank conf for one weights file (single file or bundle).
+
+    The entry layout and the state-prefix rule follow ``lu_bank_conf_from_component`` of the official
+    ``kandinsky6-sr`` node pack (https://github.com/kandinskylab/kandinsky-6-sr, MIT License,
+    Copyright (c) 2026 kandinskylab).
+    """
     from omegaconf import OmegaConf  # noqa: PLC0415 - ComfyUI already depends on it through the official pack
 
     bundle = _official_module("runtime.pipeline.diffusers_bundle")

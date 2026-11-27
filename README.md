@@ -199,6 +199,12 @@ The load builds the model first, then it copies the weights into the model. The 
 
 The folder `converter/` has a notebook. It runs on free Colab and Kaggle. It converts the transformer, the VAE and the latent upscaler of Kandinsky 6.0 VSR to INT8 ConvRot. It uploads the result to your Hugging Face repository. The setting `OUTPUT_LAYOUT` selects a bundle folder or single files with the config embedded in the file header. See `converter/README.md`.
 
+## License
+
+This project uses the MIT License. See the file [LICENSE](LICENSE).
+
+The logic that builds the latent upscaler bank in `nodes.py` follows the official node pack [`kandinsky6-sr`](https://github.com/kandinskylab/kandinsky-6-sr/tree/main/comfyui). That node pack also uses the MIT License (Copyright (c) 2026 kandinskylab). The Kandinsky 6.0 VSR model weights are from [Kandinsky Lab](https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers). They are also under the MIT license. ComfyUI has its own license. See the [ComfyUI repository](https://github.com/comfyanonymous/ComfyUI).
+
 ## Credits
 
 - Kandinsky 6.0 Video SR models and the official nodes: [Kandinsky Lab](https://github.com/kandinskylab/kandinsky-6-sr).
