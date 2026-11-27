@@ -12,21 +12,51 @@ These nodes start the official loaders and change only the function that reads t
 
 ## Requirements
 
-- ComfyUI.
-- The official node pack `kandinsky6-sr`. Install it first.
+- ComfyUI 0.8.0 or later. The official node pack needs this version.
+- The official node pack [`kandinsky6-sr`](https://github.com/kandinskylab/kandinsky-6-sr/tree/main/comfyui). Install it first.
 - A transformer file in INT8 ConvRot format. ComfyUI must support `int8_tensorwise` ConvRot weights.
 - The Python packages `torch` and `safetensors`. ComfyUI installs them.
 
 ## Install
 
-1. Install the official node pack `kandinsky6-sr`.
+1. Install the official node pack [`kandinsky6-sr`](https://github.com/kandinskylab/kandinsky-6-sr/tree/main/comfyui). Use ComfyUI Manager (search for `kandinsky6-sr`), or follow the install steps in its README.
 2. Open a terminal in the folder `ComfyUI/custom_nodes/`.
 3. Clone this repository: `git clone https://github.com/anr2me/kandinsky6-sr-int8-convrot.git`
-4. Download the converted model repository into `ComfyUI/models/diffusion_models/<bundle-folder>/`.
-5. Make sure that the folder has the sub-folders `transformer`, `vae`, `latent_upscaler` and `scheduler`.
-6. Restart ComfyUI.
+4. Download the converted model repository into its own folder. See the section "Model folder".
+5. Restart ComfyUI.
 
 To update the nodes, run `git pull` in the folder `ComfyUI/custom_nodes/kandinsky6-sr-int8-convrot/`.
+
+## Model folder
+
+All model files must be in one folder. The folder is inside `ComfyUI/models/diffusion_models/`. You choose the name of the folder. Use the name of the converted Hugging Face repository, for example `Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot`.
+
+The folder must have this layout:
+
+```text
+ComfyUI/models/diffusion_models/Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot/
+├── model_index.json
+├── scheduler/scheduler_config.json
+├── transformer/
+│   ├── config.json
+│   └── diffusion_pytorch_model.safetensors
+├── vae/
+│   ├── config.json
+│   └── diffusion_pytorch_model.safetensors
+└── latent_upscaler/
+    ├── config.json
+    └── diffusion_pytorch_model.safetensors
+```
+
+To download the repository into this folder, run the command below. Replace `<your-username>` with the name of the Hugging Face account that owns the converted repository.
+
+```bash
+hf download <your-username>/Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot --local-dir ComfyUI/models/diffusion_models/Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot
+```
+
+NOTE: Do not use the folder name `Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers`. The official node pack uses this name for the original bf16 files. Its button "Download models" fills this folder. If you use the same folder, the INT8 files and the bf16 files mix. With two separate folders, you can select both sets in the node lists. Then you can compare the results.
+
+Keep the sub-folders and the JSON files in the places that the layout shows. The nodes read each `config.json` next to its weights.
 
 ## Use
 
@@ -34,7 +64,7 @@ To update the nodes, run `git pull` in the folder `ComfyUI/custom_nodes/kandinsk
 2. Keep the node `Load Diffusion Model` for the transformer. It reads the INT8 file without help.
 3. Replace `Kandinsky6 SR VAE Loader` with `Kandinsky6 SR VAE Loader (INT8 ConvRot)`.
 4. Replace `Kandinsky6 SR Latent Upscaler Loader` with `Kandinsky6 SR Latent Upscaler Loader (INT8 ConvRot)`.
-5. Select the same files as before. The file lists are the same as the official lists.
+5. In all three loader nodes, select the files from your INT8 folder. The file lists are the same as the official lists.
 6. Run the workflow.
 
 NOTE: The official loaders show the INT8 files in their lists. Do not select these files in the official loaders. They fail.
