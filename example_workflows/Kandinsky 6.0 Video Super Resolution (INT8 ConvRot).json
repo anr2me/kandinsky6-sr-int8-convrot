@@ -1,0 +1,660 @@
+{
+  "id": "1fd137fa-91ed-496b-8f5b-72ec68bd8ce4",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 13,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load Input Video",
+      "properties": {
+        "Node name for S&R": "LoadVideo",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "lq.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "lq.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "GetVideoComponents",
+      "pos": [
+        420,
+        160
+      ],
+      "size": [
+        260,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "slot_index": 4,
+          "links": []
+        }
+      ],
+      "title": "Extract Frames, Audio and FPS",
+      "properties": {
+        "Node name for S&R": "GetVideoComponents",
+        "cnr_id": "comfy-core"
+      }
+    },
+    {
+      "id": 3,
+      "type": "UNETLoader",
+      "pos": [
+        42.13109746353639,
+        623.7980579847267
+      ],
+      "size": [
+        520,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Load Kandinsky6 SR DiT",
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "models": [
+          {
+            "name": "Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/transformer/diffusion_pytorch_model.safetensors",
+            "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/resolve/main/transformer/diffusion_pytorch_model.safetensors",
+            "directory": "diffusion_models"
+          }
+        ],
+        "kandinsky6_required_files": [
+          {
+            "name": "Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/transformer/config.json",
+            "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/resolve/main/transformer/config.json",
+            "directory": "diffusion_models"
+          },
+          {
+            "name": "Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/model_index.json",
+            "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/resolve/main/model_index.json",
+            "directory": "diffusion_models"
+          },
+          {
+            "name": "Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/scheduler/scheduler_config.json",
+            "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers/resolve/main/scheduler/scheduler_config.json",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "Kandinsky6_VSR_2.0_distilled2steps_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Kandinsky6_VSR_2.0_distilled2steps_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 4,
+      "type": "Kandinsky6VSRUpscale",
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sr_model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "sr_vae",
+          "type": "K6_SR_VAE",
+          "link": 12
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "latent_upscaler",
+          "shape": 7,
+          "type": "K6_LATENT_UPSCALER",
+          "link": 13
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 3
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "slot_index": 1,
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 2,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Kandinsky6VSRUpscale",
+        "cnr_id": "kandinsky6-sr"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        5,
+        1,
+        "2x",
+        0.2,
+        24,
+        "none",
+        false
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 5,
+        "tiles_batch_size": 1,
+        "scale": "2x",
+        "overlap": 0.2,
+        "frame_rate": 24,
+        "target_resolution": "none",
+        "use_nabla": false
+      }
+    },
+    {
+      "id": 5,
+      "type": "CreateVideo",
+      "pos": [
+        1280,
+        200
+      ],
+      "size": [
+        300,
+        174
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 10
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "Rebuild Video",
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [
+        1640,
+        200
+      ],
+      "size": [
+        400,
+        360
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "Save Upscaled Video",
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "video/K6_VSR",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/K6_VSR",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        25.25104514024909,
+        1156.4844910467004
+      ],
+      "size": [
+        720,
+        300
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Models",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "kandinsky6_download_package": "kandinsky6-sr"
+      },
+      "widgets_values": [
+        "Install **Kandinsky6 SR** (`kandinsky6-sr`) through Manager and restart ComfyUI.\n\nClick **Download models** below (or use the **Kandinsky 6** menu). All SR weights and JSON configs are placed in the correct model folders; existing files are reused.\n\nChoose an input video and run. Select `2x` in the upscaler loader for 2x/2.25x; select `4x` for 4x. NABLA is off by default (`use_nabla=false`); enable it to use sparse attention with first-run kernel compilation.\n\nFor gated/private HF weights, run `hf auth login` on the ComfyUI server first.",
+        null
+      ],
+      "widgets_values_named": {
+        "text": "Install **Kandinsky6 SR** (`kandinsky6-sr`) through Manager and restart ComfyUI.\n\nClick **Download models** below (or use the **Kandinsky 6** menu). All SR weights and JSON configs are placed in the correct model folders; existing files are reused.\n\nChoose an input video and run. Select `2x` in the upscaler loader for 2x/2.25x; select `4x` for 4x. NABLA is off by default (`use_nabla=false`); enable it to use sparse attention with first-run kernel compilation.\n\nFor gated/private HF weights, run `hf auth login` on the ComfyUI server first.",
+        "Download models": null
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 10,
+      "type": "Kandinsky6SRVAELoaderInt8",
+      "pos": [
+        45.63416845563897,
+        784.4117807716125
+      ],
+      "size": [
+        525.8255290883976,
+        113.99993420248111
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "sr_vae",
+          "type": "K6_SR_VAE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Kandinsky6SRVAELoaderInt8"
+      },
+      "widgets_values": [
+        "Kandinsky6_VSR_2.0_KVAE_int8_convrot.safetensors",
+        "gpu"
+      ],
+      "widgets_values_named": {
+        "kvae_checkpoint": "Kandinsky6_VSR_2.0_KVAE_int8_convrot.safetensors",
+        "dequant_device": "gpu"
+      }
+    },
+    {
+      "id": 11,
+      "type": "Kandinsky6LatentUpscalerLoaderInt8",
+      "pos": [
+        44.48004336635583,
+        943.4958220088499
+      ],
+      "size": [
+        524.3070336751028,
+        142.00001059390598
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "latent_upscaler",
+          "type": "K6_LATENT_UPSCALER",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Kandinsky6LatentUpscalerLoaderInt8"
+      },
+      "widgets_values": [
+        "Kandinsky6_VSR_2.0_LatentUpscaler_int8_convrot.safetensors",
+        "2x",
+        "gpu"
+      ],
+      "widgets_values_named": {
+        "latent_upscaler_checkpoint": "Kandinsky6_VSR_2.0_LatentUpscaler_int8_convrot.safetensors",
+        "target_scale": "2x",
+        "dequant_device": "gpu"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      2,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      4,
+      1,
+      5,
+      2,
+      "FLOAT"
+    ],
+    [
+      10,
+      4,
+      2,
+      5,
+      1,
+      "AUDIO"
+    ],
+    [
+      11,
+      5,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ],
+    [
+      4,
+      2,
+      2,
+      4,
+      5,
+      "FLOAT"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      4,
+      "AUDIO"
+    ],
+    [
+      12,
+      10,
+      0,
+      4,
+      1,
+      "K6_SR_VAE"
+    ],
+    [
+      13,
+      11,
+      0,
+      4,
+      3,
+      "K6_LATENT_UPSCALER"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1 · Input Video",
+      "bounding": [
+        20,
+        90,
+        680,
+        420
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2 · Kandinsky6 SR Models",
+      "bounding": [
+        20,
+        540,
+        695.3409118652344,
+        531.6363220214843
+      ],
+      "color": "#596780",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3 · Video Super Resolution",
+      "bounding": [
+        790,
+        130,
+        420,
+        440
+      ],
+      "color": "#a96736",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4 · Output Video",
+      "bounding": [
+        1250,
+        130,
+        830,
+        450
+      ],
+      "color": "#3f7d66",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "name": "Kandinsky 6.0 Video Super Resolution",
+    "description": "Upscale an existing video with Kandinsky 6.0 VSR, including frame-rate and audio handling.",
+    "ds": {
+      "scale": 0.6113623315233103,
+      "offset": [
+        174.1885778288428,
+        -143.5152880948916
+      ]
+    },
+    "frontendVersion": "1.59.11",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": false
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "4": 0
+  }
+}
