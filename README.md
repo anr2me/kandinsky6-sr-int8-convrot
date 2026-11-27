@@ -197,7 +197,7 @@ The load builds the model first, then it copies the weights into the model. The 
 
 ## Converter
 
-The folder `converter/` has a notebook. It runs on free Colab and Kaggle. It converts the transformer, the VAE and the latent upscaler of Kandinsky 6.0 VSR to INT8 ConvRot. It uploads the result to your Hugging Face repository. See `converter/README.md`.
+The folder `converter/` has a notebook. It runs on free Colab and Kaggle. It converts the transformer, the VAE and the latent upscaler of Kandinsky 6.0 VSR to INT8 ConvRot. It uploads the result to your Hugging Face repository. The setting `OUTPUT_LAYOUT` selects a bundle folder or single files with the config embedded in the file header. See `converter/README.md`.
 
 ## Credits
 
