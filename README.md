@@ -37,7 +37,7 @@ You can keep the models in one of two layouts. You can use both layouts at the s
 
 ### Layout A: bundle folder
 
-All model files are in one folder. The folder is inside `ComfyUI/models/diffusion_models/`. You choose the name of the folder. Use the name of the converted Hugging Face repository, for example `Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot`.
+All model files are in one folder. The folder is inside `ComfyUI/models/diffusion_models/`. You choose the name of the folder. Use the name of the converted Hugging Face repository, for example [`Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot`](https://huggingface.co/anr2me/Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot).
 
 The folder must have this layout:
 
@@ -68,7 +68,8 @@ Keep the sub-folders and the JSON files in the places that the layout shows. The
 
 ### Layout B: single files
 
-Each model is one file. The file holds the weights, and the config is in the file header. Put each file in the folder for its type:
+Each model is one file. The file holds the weights, and the config is in the file header. For example, [`Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot-Repackaged`](https://huggingface.co/anr2me/Kandinsky-6.0-VSR-2.0-distilled2steps-INT8-ConvRot-Repackaged)
+Put each file in the folder for its type:
 
 | Model | Folder |
 |---|---|
