@@ -126,6 +126,9 @@ If the configs are not in the official folder layout, the nodes write them to a 
 
 ## Use
 
+Open the example `Kandinsky 6.0 Video Super Resolution (INT8 ConvRot).json` workflow.
+
+Alternatively:
 1. Open the official Kandinsky 6.0 video super-resolution workflow.
 2. Keep the node `Load Diffusion Model` for the transformer.
 3. Replace `Kandinsky6 SR VAE Loader` with `Kandinsky6 SR VAE Loader (INT8 ConvRot)`.
